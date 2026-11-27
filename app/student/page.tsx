@@ -914,13 +914,13 @@ export default function StudentPage() {
 
       {/* ── 6. STICKY BOTTOM BAR (MATCHES CONTENT COLUMN WIDTH & SAFE AREA) ── */}
       <footer className="fixed bottom-0 left-0 right-0 z-[60] bg-bg border-t-2 border-ink pt-3 pb-[max(16px,env(safe-area-inset-bottom))] shadow-lg">
-        <div className="w-full max-w-[1280px] mx-auto px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3">
           {/* Back text link */}
           {currentStep > 1 && !currentBooking && (
             <button
               type="button"
               onClick={() => goToStep((currentStep - 1) as BookingStep)}
-              className="font-mono text-[14px] font-bold text-ink underline hover:text-saffron px-2 py-3 min-h-[48px] flex items-center cursor-pointer shrink-0"
+              className="font-mono text-[14px] font-bold text-ink underline hover:text-saffron px-2 py-3 min-h-[48px] flex items-center cursor-pointer shrink-0 whitespace-nowrap"
             >
               ← Back
             </button>
@@ -936,17 +936,17 @@ export default function StudentPage() {
               (currentStep === 1 && !selectedSlot) ||
               (currentStep === 2 && (portionCards.length === 0 || !portion))
             }
-            className="flex-1 min-h-[56px] px-8 bg-saffron text-ink border-2 border-ink rounded-xl font-mono text-[14px] font-black uppercase tracking-wider shadow-offset-sm hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="flex-1 min-w-0 min-h-[56px] px-4 sm:px-8 bg-saffron text-ink border-2 border-ink rounded-xl font-mono text-[13px] sm:text-[14px] font-black uppercase tracking-wide shadow-offset-sm hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer truncate"
           >
             {loading
-              ? 'Printing token pass...'
+              ? 'Printing...'
               : currentStep === 1
               ? 'Next →'
               : currentStep === 2
               ? 'Next →'
               : currentBooking
-              ? 'Book another slot / Re-order'
-              : 'Confirm slot →'}
+              ? 'Book another →'
+              : 'Confirm Slot →'}
           </button>
         </div>
       </footer>

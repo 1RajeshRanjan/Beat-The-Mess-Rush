@@ -11,7 +11,9 @@ export function HomeFooter() {
   const searchParams = useSearchParams();
   const isKiosk = pathname?.includes('/display') || searchParams?.get('kiosk') === '1';
 
-  if (isKiosk) {
+  const isStudentPage = pathname === '/student';
+
+  if (isKiosk || isStudentPage) {
     return null;
   }
 
